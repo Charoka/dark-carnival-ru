@@ -1,0 +1,24 @@
+name: Publish Release v1.0
+on:
+  push:
+    paths:
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify Dark-Carnival-RU-v1.0.zip
+        run: |
+          curl -fsSL -o Dark-Carnival-RU-v1.0.zip https://files.catbox.moe/llfo1l.zip
+          echo "0d6ddc270ef6e239bcb5c31d73b078459630a7fd6b5d052bc25c4411c2b83362  Dark-Carnival-RU-v1.0.zip" | sha256sum -c -
+      - name: Publish GitHub Release v1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0 Dark-Carnival-RU-v1.0.zip \
+            --title "Dark Carnival RU v1.0 (Dota 2 build 27279890)" \
+            --notes "Русская локализация события «Тёмный карнавал» («Балаган безумия») в Dota 2. 1 425 правок, автопоиск Steam, резервная копия и совместимость с BattlePass. SHA-256: 0d6ddc270ef6e239bcb5c31d73b078459630a7fd6b5d052bc25c4411c2b83362"
