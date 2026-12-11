@@ -1,4 +1,4 @@
-name: Publish Release v1.0
+name: Publish Release v2.0
 on:
   push:
     paths:
@@ -11,14 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify Dark-Carnival-RU-v1.0.zip
+      - name: Download and verify Dark-Carnival-RU-v2.0.zip
         run: |
-          curl -fsSL -o Dark-Carnival-RU-v1.0.zip https://files.catbox.moe/llfo1l.zip
-          echo "0d6ddc270ef6e239bcb5c31d73b078459630a7fd6b5d052bc25c4411c2b83362  Dark-Carnival-RU-v1.0.zip" | sha256sum -c -
-      - name: Publish GitHub Release v1.0
+          curl -fsSL -o Dark-Carnival-RU-v2.0.zip https://files.catbox.moe/kbw8mv.zip
+          echo "9f84721d8dba33d1fb3a33f8efcc9b069d29226d6115642acfa19af210d85da5  Dark-Carnival-RU-v2.0.zip" | sha256sum -c -
+      - name: Publish GitHub Release v2.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0 Dark-Carnival-RU-v1.0.zip \
-            --title "Dark Carnival RU v1.0 (Dota 2 build 27279890)" \
-            --notes "Русская локализация события «Тёмный карнавал» («Балаган безумия») в Dota 2. 1 425 правок, автопоиск Steam, резервная копия и совместимость с BattlePass. SHA-256: 0d6ddc270ef6e239bcb5c31d73b078459630a7fd6b5d052bc25c4411c2b83362"
+          gh release create v2.0 Dark-Carnival-RU-v2.0.zip \
+            --title "Dark Carnival RU v2.0 — Полный перевод (Dota 2 build 27304778)" \
+            --notes "Полный автономный русский перевод «Тёмного карнавала» («Балаган безумия») для Dota 2 (сборка 27304778): 3 740 строк — сюжет 2-го акта (737), все субтитры (1 535), описания способностей, реликвий, примочек, карт Таро и интерфейса (1 468). Названия скилов и предметов на английском, как в официальной Dota 2. SHA-256: 9f84721d8dba33d1fb3a33f8efcc9b069d29226d6115642acfa19af210d85da5"
