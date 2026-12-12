@@ -21,8 +21,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete v2.1 -y || true
-          git push origin :refs/tags/v2.1 || true
+          cat <<'EOF' > notes.txt
+          Полный автономный русский перевод ивента «Тёмный карнавал» и «Балагана безумия» (3 742 строки, сборка Dota 2 27331355).
+
+          Новое в v2.1:
+          - Совместимость со свежим патчем Dota 2 (27331355) и добавлены 2 новые строки статуса «Безумие».
+          - Установщик теперь устойчив к мелким патчам Dota 2: вместо ошибки несовместимости он аккуратно применяет перевод поверх свежих файлов игры.
+          - Исправлено удаление и обновление после патчей Steam.
+
+          Руководство Steam: https://steamcommunity.com/sharedfiles/filedetails/?id=3853930897
+
+          SHA-256: `fc1925e522ddea8ed0a217a3381f0b90b524d5119f891f103790b02b6a3e33d7`
+          EOF
+          gh release delete v2.1 --repo "$GITHUB_REPOSITORY" -y || true
           gh release create v2.1 Dark-Carnival-RU-v2.1.zip \
+            --repo "$GITHUB_REPOSITORY" \
             --title "Dark Carnival RU v2.1 — Полный перевод (Dota 2 build 27331355 + защита от патчей)" \
-            --notes "Полный автономный русский перевод ивента «Тёмный карнавал» и «Балагана безумия» (3 742 строки, сборка Dota 2 27331355).\n\nНовое в v2.1:\n- Совместимость со свежим патчем Dota 2 (27331355) и добавлены 2 новые строки статуса «Безумие».\n- Установщик теперь устойчив к мелким патчам Dota 2: вместо ошибки несовместимости он аккуратно применяет перевод поверх свежих файлов игры.\n- Исправлено удаление и обновление после патчей Steam.\n\nРуководство Steam: https://steamcommunity.com/sharedfiles/filedetails/?id=3853930897\n\nSHA-256: `fc1925e522ddea8ed0a217a3381f0b90b524d5119f891f103790b02b6a3e33d7`"
+            --notes-file notes.txt
