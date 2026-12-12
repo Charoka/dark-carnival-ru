@@ -1,24 +1,28 @@
-name: Publish Release v2.0
+name: Publish Release v2.1
+
 on:
   push:
     paths:
       - '.github/workflows/release.yml'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Download and verify Dark-Carnival-RU-v2.0.zip
+      - name: Download verified archive
         run: |
-          curl -fsSL -o Dark-Carnival-RU-v2.0.zip https://files.catbox.moe/kbw8mv.zip
-          echo "9f84721d8dba33d1fb3a33f8efcc9b069d29226d6115642acfa19af210d85da5  Dark-Carnival-RU-v2.0.zip" | sha256sum -c -
-      - name: Publish GitHub Release v2.0
+          curl -fSL "https://files.catbox.moe/muujhh.zip" -o Dark-Carnival-RU-v2.1.zip
+          echo "fc1925e522ddea8ed0a217a3381f0b90b524d5119f891f103790b02b6a3e33d7  Dark-Carnival-RU-v2.1.zip" | sha256sum -c -
+      - name: Create or update release v2.1
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v2.0 Dark-Carnival-RU-v2.0.zip \
-            --title "Dark Carnival RU v2.0 — Полный перевод (Dota 2 build 27304778)" \
-            --notes "Полный автономный русский перевод «Тёмного карнавала» («Балаган безумия») для Dota 2 (сборка 27304778): 3 740 строк — сюжет 2-го акта (737), все субтитры (1 535), описания способностей, реликвий, примочек, карт Таро и интерфейса (1 468). Названия скилов и предметов на английском, как в официальной Dota 2. SHA-256: 9f84721d8dba33d1fb3a33f8efcc9b069d29226d6115642acfa19af210d85da5"
+          gh release delete v2.1 -y || true
+          git push origin :refs/tags/v2.1 || true
+          gh release create v2.1 Dark-Carnival-RU-v2.1.zip \
+            --title "Dark Carnival RU v2.1 — Полный перевод (Dota 2 build 27331355 + защита от патчей)" \
+            --notes "Полный автономный русский перевод ивента «Тёмный карнавал» и «Балагана безумия» (3 742 строки, сборка Dota 2 27331355).\n\nНовое в v2.1:\n- Совместимость со свежим патчем Dota 2 (27331355) и добавлены 2 новые строки статуса «Безумие».\n- Установщик теперь устойчив к мелким патчам Dota 2: вместо ошибки несовместимости он аккуратно применяет перевод поверх свежих файлов игры.\n- Исправлено удаление и обновление после патчей Steam.\n\nРуководство Steam: https://steamcommunity.com/sharedfiles/filedetails/?id=3853930897\n\nSHA-256: `fc1925e522ddea8ed0a217a3381f0b90b524d5119f891f103790b02b6a3e33d7`"
