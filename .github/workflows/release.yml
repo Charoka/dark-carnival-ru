@@ -1,4 +1,4 @@
-name: Publish Release v2.1
+name: Publish Release v2.2
 
 on:
   push:
@@ -15,26 +15,16 @@ jobs:
     steps:
       - name: Download verified archive
         run: |
-          curl -fSL "https://files.catbox.moe/muujhh.zip" -o Dark-Carnival-RU-v2.1.zip
-          echo "fc1925e522ddea8ed0a217a3381f0b90b524d5119f891f103790b02b6a3e33d7  Dark-Carnival-RU-v2.1.zip" | sha256sum -c -
-      - name: Create or update release v2.1
+          curl -fSL "https://files.catbox.moe/qlt1w9.zip" -o Dark-Carnival-RU-v2.2.zip
+          echo "fa4d2cebe7083cbd032f171c64a8d54a585d9fc5494a5a0bb207edbe4622b443  Dark-Carnival-RU-v2.2.zip" | sha256sum -c -
+      - name: Create release v2.2 and remove v2.1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cat <<'EOF' > notes.txt
-          Полный автономный русский перевод ивента «Тёмный карнавал» и «Балагана безумия» (3 742 строки, сборка Dota 2 27331355).
-
-          Новое в v2.1:
-          - Совместимость со свежим патчем Dota 2 (27331355) и добавлены 2 новые строки статуса «Безумие».
-          - Установщик теперь устойчив к мелким патчам Dota 2: вместо ошибки несовместимости он аккуратно применяет перевод поверх свежих файлов игры.
-          - Исправлено удаление и обновление после патчей Steam.
-
-          Руководство Steam: https://steamcommunity.com/sharedfiles/filedetails/?id=3853930897
-
-          SHA-256: `fc1925e522ddea8ed0a217a3381f0b90b524d5119f891f103790b02b6a3e33d7`
-          EOF
-          gh release delete v2.1 --repo "$GITHUB_REPOSITORY" -y || true
-          gh release create v2.1 Dark-Carnival-RU-v2.1.zip \
+          python3 -c 'open("notes.txt","w").write("Полный автономный русский перевод ивента «Тёмный карнавал» и «Балагана безумия» (3 747 строк, сборка Dota 2 27397758).\n\n### Новое в v2.2\n- Совместимость со свежим патчем Dota 2 (**27397758**) и переведены 5 новых подписей характеристик сувениров.\n- Установщик устойчив к мелким патчам Dota 2.\n\nРуководство Steam: https://steamcommunity.com/sharedfiles/filedetails/?id=3853930897\n\nSHA-256: `fa4d2cebe7083cbd032f171c64a8d54a585d9fc5494a5a0bb207edbe4622b443`\n")'
+          gh release delete v2.2 --repo "$GITHUB_REPOSITORY" -y || true
+          gh release create v2.2 Dark-Carnival-RU-v2.2.zip \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Dark Carnival RU v2.1 — Полный перевод (Dota 2 build 27331355 + защита от патчей)" \
+            --title "Dark Carnival RU v2.2 — Полный перевод (Dota 2 build 27397758)" \
             --notes-file notes.txt
+          gh release delete v2.1 --repo "$GITHUB_REPOSITORY" -y || true
